@@ -1,0 +1,8 @@
+# Lower bounds only, so Kaggle and Colab keep their preinstalled CUDA build of torch.
+torch>=2.2
+transformers>=4.45
+huggingface_hub
+safetensors
+numpy
+matplotlib
+pytest>=8

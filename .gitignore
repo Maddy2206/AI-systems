@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# Model weights and caches
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+models/
+.cache/
+
+# Secrets and local settings
+.env
+.env.*
+kaggle.json
+.claude/settings.local.json
+
+# Notebook exports
+outputs.zip
