@@ -26,7 +26,7 @@ One entry per session, newest at the bottom. `/log` writes these.
 - The benchmark grid had no contiguous cache at half memory, so the half-memory comparison with paged would have been unfair. Not fixed yet; Claude adds it on Day 2.
 - Claude Code's prompt suggestions showed quiz answers. Turned off for this project in `.claude/settings.local.json`; not confirmed to have taken effect.
 
-**What I learned:** (not filled in)
+**What I learned:** On day 1 I learnt what is the need to page the KV cache, and the three reasons why we need better memory management. Also learnt what will happen if we increase or decrease block size, eviction etc., and how static vs continuous batching works.
 
 PagedAttention quiz: 4.5 / 8. Weak areas are in `notes/learning.md`.
 

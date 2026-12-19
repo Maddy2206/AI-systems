@@ -25,6 +25,7 @@
 - If a result looks surprisingly good, look for a bug before reporting it.
 - No speed number counts until the fp32 parity check passes for that mode.
 - At the end of each work session, append to `notes/log.md`: what was built, why, what broke, what I learned, and open questions.
+- Save every question that tests my understanding to `notes/revision.md`, with my answer, the correct answer and the worked example, so I can revise from it. This applies in normal chat too, not only in skills. Never put the solution to an unfinished `TODO(human)` there.
 - Develop with the tiny model (Qwen2.5-0.5B). Final benchmarks run on GPU.
 
 ## Where code runs

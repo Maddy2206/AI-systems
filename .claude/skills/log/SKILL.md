@@ -10,4 +10,5 @@ Log today's session.
 3. Append an entry to the end of `notes/log.md` using the template at the top of that file: what was built, why, what broke, what I learned, open questions. If today already has an entry, add to it. Never rewrite older entries.
 4. Keep it factual. Say who wrote what (me or Claude). Record failures and unfinished work. Give the `results/` file name next to any number.
 5. Suggest **one** concept to review tomorrow, with a reason taken from today's work, and add it to the entry.
-6. Show the entry. Don't commit unless asked.
+6. Check that every quiz or understanding question from this session is in `notes/revision.md`, and add any that are missing in that file's format.
+7. Show the entry. Don't commit unless asked.

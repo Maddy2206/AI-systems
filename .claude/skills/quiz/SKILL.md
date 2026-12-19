@@ -15,4 +15,5 @@ Quiz the user. Topic, if given: $ARGUMENTS
 4. Grade each answer from 0 to 2 (wrong / partial / solid). Say what was right, what was missing, and give a short model answer. Be honest: do not give full marks for a vague answer. Then ask the next one.
    - If the answer would reveal how to write an unfinished `TODO(human)`, explain the concept and not the code.
 5. After question 5, give the score out of 10 and the weak areas with one thing to review for each.
-6. Append to the "Quiz history" section of `notes/learning.md`: date, topic, score, weak areas. Offer to update the confidence numbers, and change them only if the user agrees.
+6. Save all 5 questions to `notes/revision.md`, using the format at the top of that file: the full question, the user's answer uncorrected, then the correct answer with its worked example inside `<details>`. If the quiz stops early, save the questions asked so far.
+7. Append to the "Quiz history" section of `notes/learning.md`: date, topic, score, weak areas. Offer to update the confidence numbers, and change them only if the user agrees.

@@ -29,4 +29,6 @@ If that is not a number from 1 to 7, work out the likely day from `notes/log.md`
 
 **Day 1: write no code.** Go through `notes/plan.md` one section at a time. Ask what the user thinks, push back on vague answers, and write down their wording. Then ask 3–5 questions on the PagedAttention paper, one at a time, with grading.
 
+**Every day:** save each question you ask to test the user's understanding to `notes/revision.md`, using the format at the top of that file: the full question, the user's answer uncorrected, then the correct answer with its worked example inside `<details>`. Do this once the topic is finished, not while the question is still open.
+
 **Day 7: shipping mode.** No new features or experiments. Check that `results/` is complete and committed, then follow the `ship-project` skill.

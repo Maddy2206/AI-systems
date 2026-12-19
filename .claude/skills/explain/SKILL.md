@@ -19,5 +19,6 @@ If no target is given, ask which file or function.
 4. If the target contains an unfinished `TODO(human)`, explain the contract and the problem to solve. Do not give or sketch the implementation.
 5. Finish with 3 questions: one on what it does, one on performance, one "what would break if…". Then stop and wait.
 6. When the user answers, mark each one correct, partly correct or wrong, and explain the gap. Suggest adding weak concepts to `notes/learning.md`.
+7. Save the questions to `notes/revision.md`, using the format at the top of that file: the full question, the user's answer uncorrected, then the correct answer with its worked example inside `<details>`.
 
 State a performance number only if it comes from a file in `results/`, and name the file.
