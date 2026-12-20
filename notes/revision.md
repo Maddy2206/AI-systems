@@ -253,3 +253,121 @@ Contiguous caching is what paging turns into when blocks get huge.
 Silent corruption is worse than a crash, which is why a double free must raise an error.
 
 </details>
+
+## Day 2 (2026-12-20): what prefill and decode cost
+
+Shared setup: Qwen2.5-0.5B in fp16 on a T4. Processing one token takes about 1 GFLOP (0.5 billion weights × 2 FLOPs), and every forward pass reads about 1 GB of weights. Spec-sheet T4 speeds: 65,000 GFLOP/s and 320 GB/s. KV cache reads and software overhead are ignored, so these are theoretical limits, **not measurements**.
+
+### D2.1 Limits of decode at batch 1 and 8 ⬜
+**Q:** a) What is the shortest possible decode step at batch 1, and the most tokens/s? b) What changes at batch 8? c) What eventually stops the scaling? d) Why might real Hugging Face `generate()` be well below (a)?
+
+**My answer:** Don't have any idea of these questions. I have a basic idea about arithmetic intensity, FLOPs, and compute and memory boundedness.
+
+<details><summary>Answer</summary>
+
+- a) 1 GB ÷ 320 GB/s ≈ **3.1 ms**, so at most about **320 tokens/s**.
+- b) The weights are read once for 8 tokens, so the step still takes about 3.1 ms: about **2,560 tokens/s**.
+- c) Compute becomes the limit at about 65,000 ÷ 320 ≈ **203 FLOPs per byte**, or about 203 tokens per pass. KV cache reads and real compute speed make the gains fade earlier.
+- d) Software overhead: Python, and launching many small GPU operations per step.
+
+Where 2 FLOPs per weight comes from: in `y = W x`, each weight is multiplied once and added once.
+
+</details>
+
+### D2.2 Decode at batch 32 🟡
+**Q:** 32 requests each process 1 token in the same decode pass. What are the compute and memory times, and is the pass compute-bound or memory-bound?
+
+**My answer:** Total time is 32/65000. Hardware intensity is 65000/320, roughly 203 FLOPs/byte. The tokens' intensity is 32 GFLOP / 320 GB = 0.1 FLOP/byte, less than the hardware, so it is heavily memory-bound.
+
+<details><summary>Answer</summary>
+
+- Compute: 32 ÷ 65,000 s ≈ **0.49 ms**. Correct.
+- Memory: 1 GB ÷ 320 GB/s ≈ **3.1 ms**
+- Intensity: 32 GFLOP ÷ 1 GB = **32 FLOPs/byte**. 32 < 203, so **memory-bound**.
+
+I divided by 320, which is a speed (GB/s), not the amount of data read (1 GB). Amounts go with amounts, speeds with speeds. Memory takes about 6 times longer than compute, down from about 200 times at batch 1.
+
+</details>
+
+### D2.3 Prefill of a 512-token prompt ✅
+**Q:** A 512-token prompt is processed in one forward pass. What is the intensity, and is it compute-bound or memory-bound?
+
+**My answer:** Intensity is 512 / 1 = 512, and it is compute-bound since it is > 203.
+
+<details><summary>Answer</summary>
+
+Correct. Compute: 512 ÷ 65,000 s ≈ **7.9 ms**. Memory: still **3.1 ms**.
+
+</details>
+
+### D2.4 Time for a whole request 🟡
+**Q:** One request runs alone with a KV cache: 512 prompt tokens, 100 output tokens. Prefill takes about 7.9 ms and also produces the first output token. Each decode pass takes about 3.1 ms. How many decode passes are needed, and how long do prefill and decode take?
+
+**My answer:** 3.1 ms for processing plus 3.1 ms for generating, so 6.2 ms per token and 620 ms for 100.
+
+<details><summary>Answer</summary>
+
+One pass does both: the latest token goes in and the next token comes out. Prefill gives token 1, so decode needs **99 passes**: 99 × 3.1 ms ≈ **309 ms**, against **7.9 ms** for prefill.
+
+Decode takes about 39 times longer while processing about 5 times fewer tokens.
+
+</details>
+
+### D2.5 TTFT at batch 1 and batch 4 🟡
+**Q:** Four identical requests arrive at time 0. Static batching: a new batch starts only when the previous one has finished. When does each request get its first token?
+
+| | Prefill of the batch | Decode of the batch |
+|---|---|---|
+| Batch size 1 | 10 ms | 300 ms |
+| Batch size 4 | 40 ms | 300 ms |
+
+**My answer:** 10 and 40 respectively, since prefill only produces the first token.
+
+<details><summary>Answer</summary>
+
+| Request | 1 | 2 | 3 | 4 | Median |
+|---|---|---|---|---|---|
+| Batch size 1 | 10 ms | 320 ms | 630 ms | 940 ms | 475 ms |
+| Batch size 4 | 40 ms | 40 ms | 40 ms | 40 ms | 40 ms |
+
+I left out the queue. TTFT starts at **arrival**, so at batch 1 request 2 waits 310 ms for request 1 to finish, then needs its own 10 ms prefill.
+
+Batch 1 has the better TTFT only for a request that does not have to wait.
+
+</details>
+
+### D2.6 Passes and useful tokens in a static batch 🟡
+**Q:** A static batch of 4 requests wants 20, 40, 60 and 240 output tokens (360 in total, 90 on average). Every pass gives one token to each request still in the batch. a) How many passes are needed, and how many useful tokens come out per pass on average? b) What if all four wanted exactly 90?
+
+**My answer:** a) 240 passes, since it's the highest number, and an average of 360 by 240 per request. b) 90 passes, and the average tokens per pass would be 1.
+
+<details><summary>Answer</summary>
+
+| | Passes | Useful tokens | Useful tokens per pass |
+|---|---|---|---|
+| a) Mixed | 240 | 360 | 360 / 240 = **1.5** |
+| b) Uniform | 90 | 360 | 360 / 90 = **4** |
+
+In (b) I gave tokens per pass for **one request** (1) instead of for the **whole batch** (4).
+
+The average output length gives the useful tokens, but the **longest** output gives the number of passes.
+
+</details>
+
+### D2.7 Median TTFT with a queue ❌
+**Q:** 64 identical requests arrive at time 0 and static batching is used, so each batch starts when the previous one has finished. Which has the lower median TTFT, batch 1 or batch 32?
+
+**My answer:** Assuming all requests have the same TTFT, the median at batch 1 would be the TTFT of a single request. For batch 32 it would be more, since there are more requests to process in a batch.
+
+<details><summary>Answer</summary>
+
+**Batch 32**, by a lot. The requests don't have the same TTFT, because most of them queue:
+
+| | Batches in a row | What the median request waits for |
+|---|---|---|
+| Batch 1 | 64 | about 32 complete requests |
+| Batch 32 | 2 | half the requests wait for nothing, half for one batch |
+
+TTFT = **time in the queue** + prefill time. I compared only the prefill times, where batch 1 does win. Same gap as D2.5. **Not measured yet; check against the baseline run.**
+
+</details>

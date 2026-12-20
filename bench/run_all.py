@@ -38,6 +38,8 @@ def main():
                 if b > 1:  # same work with half the cache memory
                     jobs.append([*engine, "--mode", "paged", "--batch-size", str(b),
                                  "--kv-token-budget", str(b * MAX_LEN // 2), *size])
+                    # A contiguous cache with that memory has half the slots.
+                    jobs.append([*engine, "--mode", "continuous", "--batch-size", str(b // 2), *size])
 
     if args.only != "hf":
         if subprocess.run([sys.executable, "-m", "bench.check_parity", "--dtype", "fp32"]).returncode:

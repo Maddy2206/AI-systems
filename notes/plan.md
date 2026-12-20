@@ -15,6 +15,12 @@ Written on Day 1, before measuring anything.
 - Contiguous vs paged cache, same memory: paged has less throughput, because both produce the same tokens but paged has to gather the blocks for each request, so it takes more time in memory movement.
 - Contiguous vs paged cache, half the memory: paged has more throughput. (Reason corrected in discussion: it can run up to 8 requests at once instead of 4. Preemption is a cost, not the source of the gain.)
 
+### Day 2 predictions: Hugging Face baseline
+Written on Day 2, before running it.
+- Throughput, uniform, relative to batch 1: approximately 8x at batch 8 and 32x at batch 32. (No reason given; it is what you get if every pass takes the same time at any batch size. Claude's counter-prediction: both fall short, batch 32 by more, because prefill is compute-bound and KV cache reads grow with the batch.)
+- Throughput, mixed: the gain from batch 1 to batch 32 is smaller than on uniform, since useful tokens per pass decreases. (Claude expects the same.)
+- Median TTFT, uniform: lower at batch 1, since batch 32 has more requests to process in a batch. (This assumed every request has the same TTFT and left out the queue. Corrected in discussion: lower at batch 32, because at batch 1 the median request waits for about 32 earlier requests to finish.)
+
 ## Baseline
 Hugging Face `generate()`, static left-padded batches, greedy, fp16, same requests and GPU.
 
