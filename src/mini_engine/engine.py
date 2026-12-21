@@ -2,10 +2,10 @@
 
 Modes, each adding one idea to the previous:
     no_cache    recompute the whole sequence for every token     (works today)
-    kv_cache    one request at a time, contiguous cache          (Day 3)
-    static      batches that run until every member is done      (Day 4)
-    continuous  finished requests are replaced immediately       (Day 4)
-    paged       continuous batching on the paged cache           (Day 4)
+    kv_cache    one request at a time, contiguous cache          (Part 4)
+    static      batches that run until every member is done      (Part 5)
+    continuous  finished requests are replaced immediately       (Part 5)
+    paged       continuous batching on the paged cache           (Part 6)
 """
 import time
 from dataclasses import dataclass, field

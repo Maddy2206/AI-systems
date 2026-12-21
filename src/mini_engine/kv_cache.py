@@ -1,4 +1,4 @@
-"""CORE (Day 3): contiguous KV cache.
+"""CORE (Part 4): contiguous KV cache.
 
 Each live sequence owns one fixed "slot" that is max_len tokens long:
 

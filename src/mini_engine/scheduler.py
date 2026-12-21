@@ -1,4 +1,4 @@
-"""CORE (Day 4): decides what the GPU does on each step.
+"""CORE (Part 5): decides what the GPU does on each step.
 
 Static batching:      fill a batch, run it until EVERY request is done, then refill.
 Continuous batching:  refill a place as soon as ONE request finishes.

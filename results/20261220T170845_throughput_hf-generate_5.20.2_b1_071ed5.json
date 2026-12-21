@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-20T17:08:45+00:00",
+  "git_commit": "165d172900a0f07fdd706173d280520c5c8ea5a4",
+  "git_dirty": false,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_mb": 15360,
+    "driver": "580.178.04"
+  },
+  "experiment": "throughput",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "fp16",
+  "batch_size": 1,
+  "sequence_lengths": {
+    "prompt": {
+      "min": 128,
+      "max": 128,
+      "mean": 128.0
+    },
+    "output": {
+      "min": 128,
+      "max": 128,
+      "mean": 128.0
+    }
+  },
+  "engine": {
+    "name": "hf-generate",
+    "version": "5.20.2"
+  },
+  "config": {
+    "mode": "hf_static",
+    "workload": "uniform",
+    "num_requests": 64,
+    "torch": "2.11.0+cu130"
+  },
+  "metrics": {
+    "throughput_tok_s": 34.910802835534774,
+    "wall_time_s": 234.655159281,
+    "ttft_p50_s": 115.635189325,
+    "ttft_p99_s": 228.64460722171,
+    "latency_p50_s": 119.26942484899996,
+    "latency_p99_s": 232.33113547817,
+    "gpu_util_mean_pct": 38.51945080091533,
+    "peak_memory_mb": 966.265625,
+    "runs": [
+      {
+        "throughput_tok_s": 34.95217387540922,
+        "wall_time_s": 234.37741037800004,
+        "ttft_p50_s": 115.635189325,
+        "ttft_p99_s": 228.41942414537,
+        "latency_p50_s": 119.26942484899996,
+        "latency_p99_s": 232.05889615448,
+        "gpu_util_mean_pct": 38.49885583524028,
+        "peak_memory_mb": 966.265625
+      },
+      {
+        "throughput_tok_s": 34.910802835534774,
+        "wall_time_s": 234.655159281,
+        "ttft_p50_s": 115.21000843700006,
+        "ttft_p99_s": 228.64460722171,
+        "latency_p50_s": 118.82367130450007,
+        "latency_p99_s": 232.33113547817,
+        "gpu_util_mean_pct": 38.51945080091533,
+        "peak_memory_mb": 966.265625
+      },
+      {
+        "throughput_tok_s": 34.79927833618003,
+        "wall_time_s": 235.40718059899996,
+        "ttft_p50_s": 115.90475884450007,
+        "ttft_p99_s": 229.46471958172003,
+        "latency_p50_s": 119.54846430650002,
+        "latency_p99_s": 233.10537299230003,
+        "gpu_util_mean_pct": 38.52619589977221,
+        "peak_memory_mb": 966.265625
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-20T16:52:56+00:00",
+  "git_commit": "165d172900a0f07fdd706173d280520c5c8ea5a4",
+  "git_dirty": false,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_mb": 15360,
+    "driver": "580.178.04"
+  },
+  "experiment": "throughput",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "fp16",
+  "batch_size": 8,
+  "sequence_lengths": {
+    "prompt": {
+      "min": 46,
+      "max": 506,
+      "mean": 293.75
+    },
+    "output": {
+      "min": 26,
+      "max": 245,
+      "mean": 136.375
+    }
+  },
+  "engine": {
+    "name": "hf-generate",
+    "version": "5.20.2"
+  },
+  "config": {
+    "mode": "hf_static",
+    "workload": "mixed",
+    "num_requests": 8,
+    "torch": "2.11.0+cu130"
+  },
+  "metrics": {
+    "throughput_tok_s": 156.60144017307306,
+    "wall_time_s": 6.966730310999992,
+    "ttft_p50_s": 0.1890168819999758,
+    "ttft_p99_s": 0.1890168819999758,
+    "latency_p50_s": 6.966724759999977,
+    "latency_p99_s": 6.966724759999977,
+    "gpu_util_mean_pct": 47.61538461538461,
+    "peak_memory_mb": 1151.79736328125,
+    "runs": [
+      {
+        "throughput_tok_s": 156.60144017307306,
+        "wall_time_s": 6.966730310999992,
+        "ttft_p50_s": 0.1890168819999758,
+        "ttft_p99_s": 0.1890168819999758,
+        "latency_p50_s": 6.966724759999977,
+        "latency_p99_s": 6.966724759999977,
+        "gpu_util_mean_pct": 47.61538461538461,
+        "peak_memory_mb": 1151.79736328125
+      }
+    ]
+  }
+}

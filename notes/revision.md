@@ -1,6 +1,6 @@
 # Revision notes
 
-Every question from quizzes, planning and `/explain`, with my answer, the correct answer and the worked example. Newest day at the bottom.
+Every question from quizzes, planning and `/explain`, with my answer, the correct answer and the worked example. Newest at the bottom. Days 1–2 use IDs D1, D2; from Part 3 on, IDs are P<part>.<number>.
 
 **To revise:** read the question, answer it out loud, then open the answer.
 
@@ -8,7 +8,7 @@ Marks: ✅ right, 🟡 partly right, ❌ wrong, ⬜ not answered
 
 <!-- Format for each question:
 
-### D<day>.<number> <short title> <mark>
+### P<part>.<number> <short title> <mark>
 **Q:** the full question, with any numbers or tables needed to answer it
 **My answer:** what I said, uncorrected
 <details><summary>Answer</summary>
@@ -369,5 +369,28 @@ The average output length gives the useful tokens, but the **longest** output gi
 | Batch 32 | 2 | half the requests wait for nothing, half for one batch |
 
 TTFT = **time in the queue** + prefill time. I compared only the prefill times, where batch 1 does win. Same gap as D2.5. **Not measured yet; check against the baseline run.**
+
+</details>
+
+### D2.8 Why is Hugging Face so slow at batch 1? ❌
+**Q:** Our limit at batch 1 was about 320 tokens/s (1 GB of weights ÷ 320 GB/s, so 3.1 ms per token). Hugging Face measured 34.9 tokens/s (`uniform`, batch 1), about 28.7 ms per token, with GPU utilisation at 38.5%. Where do the other ~25 ms go, and why does it hurt batch 1 much more than batch 32?
+
+**My answer:** First: maybe because of the hardware architecture and batch size dynamics. After a hint: because the other batches have to wait in batch 1 rather than for batch 32.
+
+<details><summary>Answer</summary>
+
+The **CPU**. Python and `generate()` launch hundreds of small GPU operations per step, one after another, and do bookkeeping between them. While the CPU is working, the GPU often has nothing to run. With a model this small, that overhead is longer than the GPU work itself.
+
+The overhead is about the **same per pass at any batch size**, so a bigger batch shares it among more tokens. From the uniform results (128 passes per batch, prefill included):
+
+| Batch | Passes | Wall time | Time per pass | Tokens per pass |
+|---|---|---|---|---|
+| 1 | 64 × 128 = 8,192 | 234.66 s | 28.6 ms | 1 |
+| 8 | 8 × 128 = 1,024 | 31.47 s | 30.7 ms | 8 |
+| 32 | 2 × 128 = 256 | 8.36 s | 32.7 ms | 32 |
+
+A pass at batch 32 takes only about 14% longer than at batch 1, but makes 32 tokens instead of 1. That's why throughput scaled almost 28×.
+
+My answer mixed up two different things: **waiting in the queue** affects TTFT, but throughput depends on **time per pass**, which has nothing to do with the queue.
 
 </details>

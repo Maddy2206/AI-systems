@@ -1,6 +1,6 @@
 ---
 name: ship-project
-description: Build README.md from results/, plots/ and notes/log.md, then draft 2-3 resume bullets using only real measured numbers. Use on Day 7 or when the user wants to write up or ship the project.
+description: Build README.md from results/, plots/ and notes/log.md, then draft 2-3 resume bullets using only real measured numbers. Use for Part 9 or when the user wants to write up or ship the project.
 ---
 
 Write up the project from evidence only.

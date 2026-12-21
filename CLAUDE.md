@@ -24,7 +24,7 @@
 - Every experiment writes a JSON log to `results/` through `bench/log_result.py`, with: timestamp, git commit, hardware (GPU name, VRAM), model, dtype, batch size, sequence lengths, engine/version, and the metrics.
 - If a result looks surprisingly good, look for a bug before reporting it.
 - No speed number counts until the fp32 parity check passes for that mode.
-- At the end of each work session, append to `notes/log.md`: what was built, why, what broke, what I learned, and open questions.
+- At the end of each work session (`/log`), append to `notes/log.md`: what was built, why, what broke, what I learned, and open questions.
 - Save every question that tests my understanding to `notes/revision.md`, with my answer, the correct answer and the worked example, so I can revise from it. This applies in normal chat too, not only in skills. Never put the solution to an unfinished `TODO(human)` there.
 - Develop with the tiny model (Qwen2.5-0.5B). Final benchmarks run on GPU.
 
@@ -34,18 +34,22 @@
 - Flow: edit here → commit → I push → re-run the notebook's setup cell → download `outputs.zip` → unzip it here → commit `results/`.
 - When something needs running, tell me which notebook and cell, and ask me to paste the output. Never describe code as working until I have.
 
-## Week schedule
-| Day | Focus | In one line |
-|---|---|---|
-| 1 | Learn & plan | Read about Orca and PagedAttention, fill in `notes/plan.md`, no code |
-| 2 | Baseline + harness | Get `01_baseline.ipynb` running and log the Hugging Face numbers |
-| 3 | Core (mine) | Block allocator, then contiguous KV cache; `kv_cache` mode passes parity |
-| 4 | Core (mine) | Scheduler, then paged KV cache; every test passes with none skipped |
-| 5 | Experiments | Run the full grid in `03_experiments.ipynb` |
-| 6 | Analysis & fixes | Explain every plot, chase odd results, re-run what was wrong |
-| 7 | Ship | README, limitations, resume bullets with `/ship-project` |
+## Parts, not days
+The work is split into parts and subparts in `notes/progress.md`, done at my own pace: one subpart on a busy day, several on a free one. `/part` picks up at the first unticked box. Tick a box only when its check has passed.
 
-If Day 4 runs over, finish the scheduler first: continuous batching works on the contiguous cache, so the paged cache can move to Day 5.
+| Part | Focus | Done when |
+|---|---|---|
+| 1 | Plan and predictions | `notes/plan.md` filled in |
+| 2 | Hugging Face baseline | `01_baseline` results logged and committed |
+| 3 | Block allocator (mine) | Allocator tests pass |
+| 4 | Contiguous KV cache (mine) | `kv_cache` mode passes parity |
+| 5 | Scheduler (mine) | `static` and `continuous` pass parity |
+| 6 | Paged KV cache (mine) | Every test passes with none skipped |
+| 7 | Experiments | Full grid from `03_experiments` committed |
+| 8 | Analysis and fixes | Every plot explained, odd results chased |
+| 9 | Ship | README, limitations, resume bullets with `/ship-project` |
+
+Continuous batching works on the contiguous cache, so Part 5 doesn't need Part 6.
 
 ## Out of scope
 Custom CUDA/attention kernels, multi-GPU, quantization, speculative decoding, prefix sharing, chunked prefill, HTTP serving, sampling other than greedy, any second model architecture.

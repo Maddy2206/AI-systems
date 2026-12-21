@@ -1,4 +1,4 @@
-"""CORE (Days 3-4): block allocator (Day 3) and the paged KV cache on top (Day 4).
+"""CORE (Parts 3 and 6): block allocator (Part 3) and the paged KV cache on top (Part 6).
 
 The idea comes from OS virtual memory. Split the pool into fixed-size blocks and give
 each sequence a block table mapping its logical block number to a physical one:

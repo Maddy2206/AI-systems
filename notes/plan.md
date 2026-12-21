@@ -46,7 +46,7 @@ So the cleanest evidence for continuous batching is our `static` mode vs our `co
 - [ ] Baseline at batch 1/8/32, uniform and mixed workloads
 - [ ] Ablation: no_cache, kv_cache, static, continuous, paged
 - [ ] Paged cache with half the memory (does it preempt? what does that cost?)
-- [ ] Contiguous cache with half the memory, meaning half the slots (batch 4 and 16). Missing from `bench/run_all.py`; Claude adds it on Day 2
+- [x] Contiguous cache with half the memory, meaning half the slots (batch 4 and 16). Missing from `bench/run_all.py`; added to `bench/run_all.py` in Part 2
 - [ ] fp16 parity rate
 - [ ] Preemption victim: oldest vs newest, with half the memory. My choice is the oldest (frees more blocks); Claude expects the newest (throws away less work)
 - [ ] Optional: block size 8/16/64 vs fragmentation and speed
